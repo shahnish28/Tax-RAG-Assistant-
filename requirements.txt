@@ -1,0 +1,32 @@
+# ── Core ──────────────────────────────────────────────────────────────────────
+anthropic>=0.50.0          # Claude API (generator, grader, decomposer)
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+
+# ── Embeddings + Vector store ─────────────────────────────────────────────────
+sentence-transformers>=3.3.0   # local BGE embeddings
+chromadb>=0.6.0                # persistent local vector store
+rank-bm25>=0.2.2               # keyword / exact-code search
+
+# ── API ───────────────────────────────────────────────────────────────────────
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+httpx>=0.27.0
+groq>=0.9.0
+
+# ── Ingestion ─────────────────────────────────────────────────────────────────
+requests>=2.32.0
+beautifulsoup4>=4.12.0
+lxml>=5.3.0
+pypdf>=5.3.0        # PDF fallback when HTML not available
+tiktoken>=0.8.0     # token counting for chunk-size guardrails
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+pytest>=8.3.0
+pytest-cov>=6.0.0
+pytest-asyncio>=0.24.0
+
+# ── Dev / quality ─────────────────────────────────────────────────────────────
+ruff>=0.6.0
+python-dotenv>=1.0.0
+rich>=13.9.0        # pretty CLI output in demo.py

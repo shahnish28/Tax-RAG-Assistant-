@@ -1,0 +1,24 @@
+<!-- Persistent disclaimer banner -->
+<div class="disclaimer-banner">
+  ⚠️ This tool provides general information only. It does not constitute professional tax or legal advice.
+  Always consult a qualified Chartered Accountant for your specific situation.
+</div>
+
+<div class="shell">
+  <header class="app-header">
+    <div class="logo">
+      <span class="logo-icon">📋</span>
+      <span class="logo-text">India Income-Tax Assistant</span>
+      <span class="logo-sub">Powered by RAG · Act 1961</span>
+    </div>
+    <nav class="tabs">
+      <button [class.active]="activeTab === 'chat'" (click)="activeTab = 'chat'">Ask a Question</button>
+      <button [class.active]="activeTab === 'compare'" (click)="activeTab = 'compare'">Compare Regimes</button>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <app-chat *ngIf="activeTab === 'chat'"></app-chat>
+    <app-regime-compare *ngIf="activeTab === 'compare'"></app-regime-compare>
+  </main>
+</div>

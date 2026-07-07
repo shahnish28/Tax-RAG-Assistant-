@@ -1,0 +1,76 @@
+.disclaimer-banner {
+  background: #fff3cd;
+  color: #856404;
+  font-size: 0.82rem;
+  padding: 8px 16px;
+  text-align: center;
+  border-bottom: 1px solid #ffc107;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 38px);
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0 8px;
+  border-bottom: 1px solid var(--border);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.logo { display: flex; align-items: baseline; gap: 8px; }
+
+.logo-icon { font-size: 1.3rem; }
+
+.logo-text {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.logo-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+.tabs { display: flex; gap: 4px; }
+
+.tabs button {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tabs button.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.main-content {
+  flex: 1;
+  overflow: hidden;
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+app-chat { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+app-regime-compare { flex: 1; overflow-y: auto; }

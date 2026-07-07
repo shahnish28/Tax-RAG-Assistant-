@@ -1,0 +1,258 @@
+{
+  "_meta": {
+    "description": "Hand-curated bidirectional mapping between Income-tax Act 1961 section numbers and the corresponding sections in the Income Tax Act 2025 (effective AY2026-27 onwards). Mark 'verified: false' for any entry not yet confirmed against the official 2025 Act text.",
+    "source_2025_act": "Income Tax Act 2025 (as notified, effective 1 April 2026)",
+    "last_updated": "2026-07-06",
+    "total_entries": 30
+  },
+  "mappings": [
+    {
+      "section_1961": "80C",
+      "heading_1961": "Deduction in respect of life insurance premia, deferred annuity, etc.",
+      "section_2025": "123",
+      "heading_2025": "Deduction for savings and specified investments",
+      "effective_from_ay": "AY2026-27",
+      "verified": false,
+      "notes": "Tentative — verify against 2025 Act Chapter VI-A equivalent"
+    },
+    {
+      "section_1961": "80CCC",
+      "heading_1961": "Deduction for contribution to annuity plan of LIC",
+      "section_2025": "124",
+      "heading_2025": "Deduction for annuity plan contributions",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "80CCD",
+      "heading_1961": "Deduction in respect of contribution to pension scheme of Central Government (NPS)",
+      "section_2025": "125",
+      "heading_2025": "Deduction for National Pension System contributions",
+      "effective_from_ay": "AY2026-27",
+      "verified": false,
+      "sub_sections": {
+        "80CCD(1)":  "125(1)",
+        "80CCD(1B)": "125(1B)",
+        "80CCD(2)":  "125(2)"
+      }
+    },
+    {
+      "section_1961": "80CCE",
+      "heading_1961": "Limit on deductions under sections 80C, 80CCC, 80CCD(1)",
+      "section_2025": "126",
+      "heading_2025": "Combined ceiling for savings deductions",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "80D",
+      "heading_1961": "Deduction in respect of health insurance premia",
+      "section_2025": "127",
+      "heading_2025": "Deduction for medical insurance premiums",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "80DD",
+      "heading_1961": "Deduction in respect of maintenance including medical treatment of a disabled dependent",
+      "section_2025": "128",
+      "heading_2025": "Deduction for maintenance of disabled dependent",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "80DDB",
+      "heading_1961": "Deduction in respect of medical treatment",
+      "section_2025": "129",
+      "heading_2025": "Deduction for treatment of specified diseases",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "80E",
+      "heading_1961": "Deduction in respect of repayment of loan taken for higher education",
+      "section_2025": "130",
+      "heading_2025": "Deduction for interest on education loan",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "80EE",
+      "heading_1961": "Deduction in respect of interest on loan taken for residential house property (first-time)",
+      "section_2025": "131",
+      "heading_2025": "Additional deduction for first-time home buyers — home loan interest",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "80EEA",
+      "heading_1961": "Deduction in respect of interest on loan taken for residential house (affordable housing)",
+      "section_2025": "132",
+      "heading_2025": "Deduction for affordable housing loan interest",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "80G",
+      "heading_1961": "Deduction in respect of donations to certain funds, charitable institutions, etc.",
+      "section_2025": "133",
+      "heading_2025": "Deduction for charitable donations",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "80GG",
+      "heading_1961": "Deductions in respect of rents paid",
+      "section_2025": "134",
+      "heading_2025": "Deduction for rent paid (no HRA)",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "80TTA",
+      "heading_1961": "Deduction in respect of interest on deposits in savings account",
+      "section_2025": "140",
+      "heading_2025": "Deduction on savings account interest",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "80TTB",
+      "heading_1961": "Deduction in respect of interest on deposits (senior citizens)",
+      "section_2025": "141",
+      "heading_2025": "Deduction on deposits interest for senior citizens",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "87A",
+      "heading_1961": "Rebate of income-tax in case of certain individuals",
+      "section_2025": "158",
+      "heading_2025": "Tax rebate for individuals with income below threshold",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "24",
+      "heading_1961": "Deductions from income from house property",
+      "section_2025": "34",
+      "heading_2025": "Deductions from house property income",
+      "effective_from_ay": "AY2026-27",
+      "verified": false,
+      "notes": "Section 24(b) — interest on home loan for self-occupied or let-out property"
+    },
+    {
+      "section_1961": "10(13A)",
+      "heading_1961": "House Rent Allowance exemption",
+      "section_2025": "22",
+      "heading_2025": "Exemption for house rent allowance",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "10(14)",
+      "heading_1961": "Special allowances prescribed for performance of duties",
+      "section_2025": "23",
+      "heading_2025": "Allowances exempt for official duties",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "16",
+      "heading_1961": "Deductions from salaries",
+      "section_2025": "28",
+      "heading_2025": "Standard deduction and related salary deductions",
+      "effective_from_ay": "AY2026-27",
+      "verified": false,
+      "notes": "Standard deduction u/s 16(ia) moved here"
+    },
+    {
+      "section_1961": "115BAC",
+      "heading_1961": "Tax on income of individuals and Hindu undivided families (new regime)",
+      "section_2025": "171",
+      "heading_2025": "Tax under new tax regime",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "139",
+      "heading_1961": "Return of income",
+      "section_2025": "263",
+      "heading_2025": "Filing of income tax return",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "194A",
+      "heading_1961": "TDS on interest other than interest on securities",
+      "section_2025": "393",
+      "heading_2025": "TDS on interest income",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "234A",
+      "heading_1961": "Interest for defaults in furnishing return of income",
+      "section_2025": "450",
+      "heading_2025": "Interest for late filing of return",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "234B",
+      "heading_1961": "Interest for defaults in payment of advance tax",
+      "section_2025": "451",
+      "heading_2025": "Interest for non-payment of advance tax",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "234C",
+      "heading_1961": "Interest for deferment of advance tax",
+      "section_2025": "452",
+      "heading_2025": "Interest for deferral of advance tax instalments",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "44AD",
+      "heading_1961": "Special provision for computing profits and gains of business on presumptive basis",
+      "section_2025": "58",
+      "heading_2025": "Presumptive income for small businesses",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "44ADA",
+      "heading_1961": "Special provision for computing profits and gains of profession on presumptive basis",
+      "section_2025": "59",
+      "heading_2025": "Presumptive income for specified professionals",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "54",
+      "heading_1961": "Profit on sale of property used for residence",
+      "section_2025": "73",
+      "heading_2025": "Capital gain exemption on residential property sale",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "54EC",
+      "heading_1961": "Capital gain not to be charged on investment in certain bonds",
+      "section_2025": "74",
+      "heading_2025": "Capital gain exemption via specified bonds",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    },
+    {
+      "section_1961": "54F",
+      "heading_1961": "Capital gain on transfer of capital assets other than short-term",
+      "section_2025": "75",
+      "heading_2025": "Capital gain exemption on purchase of new residential property",
+      "effective_from_ay": "AY2026-27",
+      "verified": false
+    }
+  ]
+}

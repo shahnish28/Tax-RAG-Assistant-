@@ -1,0 +1,72 @@
+<div class="rc-wrap">
+  <h3>Tax Regime Comparator</h3>
+  <p class="sub">Numbers computed by the deterministic rule engine — not estimated by AI.</p>
+
+  <div class="form-grid">
+    <label>
+      Gross Income (₹)
+      <input type="number" [(ngModel)]="income" min="1" step="10000" />
+    </label>
+    <label>
+      Assessment Year
+      <select [(ngModel)]="assessmentYear">
+        <option value="AY2024-25">AY2024-25</option>
+        <option value="AY2025-26">AY2025-26</option>
+      </select>
+    </label>
+    <label>
+      Age Category
+      <select [(ngModel)]="ageCat">
+        <option value="below_60">Below 60</option>
+        <option value="senior_60_80">Senior (60–80)</option>
+        <option value="super_senior_80">Super Senior (80+)</option>
+      </select>
+    </label>
+    <label>
+      80C Investment (₹)
+      <input type="number" [(ngModel)]="c80c" min="0" max="150000" step="5000" />
+    </label>
+    <label>
+      80D Health Insurance (₹)
+      <input type="number" [(ngModel)]="c80d" min="0" max="100000" step="5000" />
+    </label>
+    <label>
+      80CCD(1B) NPS (₹)
+      <input type="number" [(ngModel)]="cNps" min="0" max="50000" step="5000" />
+    </label>
+  </div>
+
+  <button class="compare-btn" (click)="compare()" [disabled]="loading">
+    {{ loading ? 'Calculating…' : 'Compare Regimes' }}
+  </button>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <!-- Results — rendered directly from rule-engine fields, no frontend arithmetic -->
+  <div class="result-grid" *ngIf="result">
+    <div class="regime-card" [class.winner]="result.lower_regime === 'old'">
+      <div class="regime-header">Old Regime <span class="badge" *ngIf="result.lower_regime === 'old'">Better</span></div>
+      <div class="row"><span>Taxable income</span><span>{{ formatINR(result.old.taxable_income) }}</span></div>
+      <div class="row"><span>Tax before rebate</span><span>{{ formatINR(result.old.tax_before_rebate) }}</span></div>
+      <div class="row" *ngIf="result.old.rebate_87a > 0"><span>Rebate u/s 87A</span><span class="green">−{{ formatINR(result.old.rebate_87a) }}</span></div>
+      <div class="row" *ngIf="result.old.surcharge > 0"><span>Surcharge</span><span>{{ formatINR(result.old.surcharge) }}</span></div>
+      <div class="row"><span>Cess (4%)</span><span>{{ formatINR(result.old.cess) }}</span></div>
+      <div class="row total"><span>Total Tax</span><span>{{ formatINR(result.old.total_tax) }}</span></div>
+    </div>
+
+    <div class="regime-card" [class.winner]="result.lower_regime === 'new'">
+      <div class="regime-header">New Regime <span class="badge" *ngIf="result.lower_regime === 'new'">Better</span></div>
+      <div class="row"><span>Taxable income</span><span>{{ formatINR(result.new.taxable_income) }}</span></div>
+      <div class="row"><span>Tax before rebate</span><span>{{ formatINR(result.new.tax_before_rebate) }}</span></div>
+      <div class="row" *ngIf="result.new.rebate_87a > 0"><span>Rebate u/s 87A</span><span class="green">−{{ formatINR(result.new.rebate_87a) }}</span></div>
+      <div class="row" *ngIf="result.new.surcharge > 0"><span>Surcharge</span><span>{{ formatINR(result.new.surcharge) }}</span></div>
+      <div class="row"><span>Cess (4%)</span><span>{{ formatINR(result.new.cess) }}</span></div>
+      <div class="row total"><span>Total Tax</span><span>{{ formatINR(result.new.total_tax) }}</span></div>
+    </div>
+
+    <div class="saving-banner">
+      Choosing the <strong>{{ result.lower_regime }} regime</strong> saves you
+      <strong>{{ formatINR(result.tax_saving) }}</strong>
+    </div>
+  </div>
+</div>

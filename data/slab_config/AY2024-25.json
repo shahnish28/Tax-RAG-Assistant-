@@ -1,0 +1,128 @@
+{
+  "_meta": {
+    "assessment_year": "AY2024-25",
+    "financial_year": "FY2023-24",
+    "act_version": "1961",
+    "source": "Finance Act 2023 / incometax.gov.in",
+    "verified": true,
+    "notes": "New regime made default from AY2024-25. Standard deduction of 50k extended to new regime."
+  },
+  "cess_rate": 0.04,
+  "regimes": {
+    "new": {
+      "standard_deduction_salary": 50000,
+      "rebate_87a": {
+        "income_limit": 700000,
+        "max_rebate": 25000,
+        "note": "Increased to 7L limit from AY2024-25"
+      },
+      "slabs": [
+        { "lower": 0,       "upper": 300000,  "rate": 0.00 },
+        { "lower": 300000,  "upper": 600000,  "rate": 0.05 },
+        { "lower": 600000,  "upper": 900000,  "rate": 0.10 },
+        { "lower": 900000,  "upper": 1200000, "rate": 0.15 },
+        { "lower": 1200000, "upper": 1500000, "rate": 0.20 },
+        { "lower": 1500000, "upper": null,    "rate": 0.30 }
+      ],
+      "surcharge": [
+        {
+          "income_above": 5000000,
+          "income_upto": 10000000,
+          "rate": 0.10,
+          "marginal_relief": true
+        },
+        {
+          "income_above": 10000000,
+          "income_upto": 20000000,
+          "rate": 0.15,
+          "marginal_relief": true
+        },
+        {
+          "income_above": 20000000,
+          "income_upto": null,
+          "rate": 0.25,
+          "marginal_relief": true,
+          "note": "Surcharge capped at 25% under new regime"
+        }
+      ],
+      "allowed_deductions": [
+        "80CCD_2",
+        "standard_deduction_salary",
+        "transport_allowance_disability",
+        "employer_professional_tax"
+      ]
+    },
+    "old": {
+      "standard_deduction_salary": 50000,
+      "rebate_87a": {
+        "income_limit": 500000,
+        "max_rebate": 12500
+      },
+      "slabs": [
+        { "lower": 0,       "upper": 250000,  "rate": 0.00 },
+        { "lower": 250000,  "upper": 500000,  "rate": 0.05 },
+        { "lower": 500000,  "upper": 1000000, "rate": 0.20 },
+        { "lower": 1000000, "upper": null,    "rate": 0.30 }
+      ],
+      "age_overrides": {
+        "senior_60_80": {
+          "slabs": [
+            { "lower": 0,       "upper": 300000,  "rate": 0.00 },
+            { "lower": 300000,  "upper": 500000,  "rate": 0.05 },
+            { "lower": 500000,  "upper": 1000000, "rate": 0.20 },
+            { "lower": 1000000, "upper": null,    "rate": 0.30 }
+          ]
+        },
+        "super_senior_80": {
+          "slabs": [
+            { "lower": 0,       "upper": 500000,  "rate": 0.00 },
+            { "lower": 500000,  "upper": 1000000, "rate": 0.20 },
+            { "lower": 1000000, "upper": null,    "rate": 0.30 }
+          ]
+        }
+      },
+      "surcharge": [
+        {
+          "income_above": 5000000,
+          "income_upto": 10000000,
+          "rate": 0.10,
+          "marginal_relief": true
+        },
+        {
+          "income_above": 10000000,
+          "income_upto": 20000000,
+          "rate": 0.15,
+          "marginal_relief": true
+        },
+        {
+          "income_above": 20000000,
+          "income_upto": 50000000,
+          "rate": 0.25,
+          "marginal_relief": true
+        },
+        {
+          "income_above": 50000000,
+          "income_upto": null,
+          "rate": 0.37,
+          "marginal_relief": true
+        }
+      ]
+    }
+  },
+  "deduction_caps": {
+    "80C": { "cap": 150000, "combined_group": "80CCE" },
+    "80CCC": { "cap": 150000, "combined_group": "80CCE" },
+    "80CCD_1": { "cap": 150000, "combined_group": "80CCE" },
+    "80CCE": { "cap": 150000, "combined_group": null },
+    "80CCD_1B": { "cap": 50000, "combined_group": null },
+    "80CCD_2": { "cap": null, "note": "10%/14% of salary" },
+    "80D": {
+      "cap": 25000, "senior_cap": 50000,
+      "parents_cap": 25000, "parents_senior_cap": 50000,
+      "combined_max": 100000
+    },
+    "80TTA": { "cap": 10000 },
+    "80TTB": { "cap": 50000, "note": "senior citizens only" },
+    "home_loan_interest_24b": { "cap": 200000, "let_out_cap": null }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "timestamp": "2026-07-07T22:22:34.253261",
+  "citation_accuracy": 0.907,
+  "numeric_correctness": 1.0,
+  "groundedness": "skipped",
+  "refusal_correctness": 1.0,
+  "thresholds": {
+    "citation_accuracy": 0.85,
+    "numeric_correctness": 1.0,
+    "groundedness": 0.9,
+    "refusal_correctness": 1.0
+  },
+  "status": {
+    "citation_accuracy": "PASS",
+    "numeric_correctness": "PASS",
+    "groundedness": "SKIP",
+    "refusal_correctness": "PASS"
+  },
+  "failures": {
+    "numeric": [],
+    "refusal": [],
+    "retrieval": [
+      {
+        "id": "GE-013",
+        "question": "What is the income tax on a taxable income of Rs 10 lakh under the new regime fo",
+        "required": [
+          "slab_rates_AY2025-26"
+        ],
+        "retrieved": [
+          "FAQ/FAQ-007",
+          "FAQ/FAQ-006",
+          "FAQ/FAQ-009",
+          "FAQ/FAQ-001",
+          "87A"
+        ],
+        "missing": [
+          "slab_rates_AY2025-26"
+        ]
+      },
+      {
+        "id": "GE-014",
+        "question": "What is my total tax on a taxable income of Rs 12 lakh under the new regime for ",
+        "required": [
+          "slab_rates_AY2025-26"
+        ],
+        "retrieved": [
+          "FAQ/FAQ-007",
+          "FAQ/FAQ-001",
+          "FAQ/FAQ-006",
+          "FAQ/FAQ-009",
+          "87A"
+        ],
+        "missing": [
+          "slab_rates_AY2025-26"
+        ]
+      },
+      {
+        "id": "GE-021",
+        "question": "I earn Rs 15 lakh as salary and invest Rs 1.5 lakh in 80C and Rs 25,000 in 80D. ",
+        "required": [
+          "80C",
+          "80D"
+        ],
+        "retrieved": [
+          "FAQ/FAQ-001",
+          "80C",
+          "FAQ/FAQ-002",
+          "80CCE",
+          "FAQ/FAQ-021"
+        ],
+        "missing": [
+          "80D"
+        ]
+      },
+      {
+        "id": "GE-022",
+        "question": "For a salary of Rs 10 lakh with no investments, which tax regime is better for A",
+        "required": [
+          "slab_rates_AY2025-26"
+        ],
+        "retrieved": [
+          "FAQ/FAQ-001",
+          "FAQ/FAQ-007",
+          "FAQ/FAQ-009",
+          "FAQ/FAQ-013",
+          "87A"
+        ],
+        "missing": [
+          "slab_rates_AY2025-26"
+        ]
+      }
+    ]
+  },
+  "overall": "PASS"
+}

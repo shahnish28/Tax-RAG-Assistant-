@@ -1,0 +1,9 @@
+[run]
+source = rule_engine
+omit =
+    rule_engine/tests/*
+    rule_engine/demo.py
+
+[report]
+show_missing = True
+fail_under = 95

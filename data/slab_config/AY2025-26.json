@@ -1,0 +1,209 @@
+{
+  "_meta": {
+    "assessment_year": "AY2025-26",
+    "financial_year": "FY2024-25",
+    "act_version": "1961",
+    "source": "Finance Act 2024 / incometax.gov.in",
+    "verified": true,
+    "notes": "New regime is default from AY2024-25 onward. Old regime requires explicit opt-in."
+  },
+  "cess_rate": 0.04,
+  "regimes": {
+    "new": {
+      "standard_deduction_salary": 75000,
+      "rebate_87a": {
+        "income_limit": 700000,
+        "max_rebate": 25000,
+        "note": "Full rebate if total income <= 7L; partial if total income > 7L but tax < 25000"
+      },
+      "slabs": [
+        { "lower": 0,       "upper": 300000,  "rate": 0.00 },
+        { "lower": 300000,  "upper": 700000,  "rate": 0.05 },
+        { "lower": 700000,  "upper": 1000000, "rate": 0.10 },
+        { "lower": 1000000, "upper": 1200000, "rate": 0.15 },
+        { "lower": 1200000, "upper": 1500000, "rate": 0.20 },
+        { "lower": 1500000, "upper": null,    "rate": 0.30 }
+      ],
+      "surcharge": [
+        {
+          "income_above": 5000000,
+          "income_upto": 10000000,
+          "rate": 0.10,
+          "marginal_relief": true
+        },
+        {
+          "income_above": 10000000,
+          "income_upto": 20000000,
+          "rate": 0.15,
+          "marginal_relief": true
+        },
+        {
+          "income_above": 20000000,
+          "income_upto": null,
+          "rate": 0.25,
+          "marginal_relief": true,
+          "note": "Surcharge capped at 25% under new regime (no 37% tier)"
+        }
+      ],
+      "allowed_deductions": [
+        "80CCD_2",
+        "standard_deduction_salary",
+        "transport_allowance_disability",
+        "employer_professional_tax"
+      ],
+      "note": "Most Chapter VI-A deductions not available under new regime"
+    },
+    "old": {
+      "standard_deduction_salary": 50000,
+      "rebate_87a": {
+        "income_limit": 500000,
+        "max_rebate": 12500,
+        "note": "Full rebate if total income <= 5L; no partial — cliff"
+      },
+      "slabs": [
+        { "lower": 0,       "upper": 250000,  "rate": 0.00 },
+        { "lower": 250000,  "upper": 500000,  "rate": 0.05 },
+        { "lower": 500000,  "upper": 1000000, "rate": 0.20 },
+        { "lower": 1000000, "upper": null,    "rate": 0.30 }
+      ],
+      "age_overrides": {
+        "senior_60_80": {
+          "slabs": [
+            { "lower": 0,       "upper": 300000,  "rate": 0.00 },
+            { "lower": 300000,  "upper": 500000,  "rate": 0.05 },
+            { "lower": 500000,  "upper": 1000000, "rate": 0.20 },
+            { "lower": 1000000, "upper": null,    "rate": 0.30 }
+          ]
+        },
+        "super_senior_80": {
+          "slabs": [
+            { "lower": 0,       "upper": 500000,  "rate": 0.00 },
+            { "lower": 500000,  "upper": 1000000, "rate": 0.20 },
+            { "lower": 1000000, "upper": null,    "rate": 0.30 }
+          ]
+        }
+      },
+      "surcharge": [
+        {
+          "income_above": 5000000,
+          "income_upto": 10000000,
+          "rate": 0.10,
+          "marginal_relief": true
+        },
+        {
+          "income_above": 10000000,
+          "income_upto": 20000000,
+          "rate": 0.15,
+          "marginal_relief": true
+        },
+        {
+          "income_above": 20000000,
+          "income_upto": 50000000,
+          "rate": 0.25,
+          "marginal_relief": true
+        },
+        {
+          "income_above": 50000000,
+          "income_upto": null,
+          "rate": 0.37,
+          "marginal_relief": true
+        }
+      ]
+    }
+  },
+  "deduction_caps": {
+    "80C": {
+      "cap": 150000,
+      "combined_group": "80CCE",
+      "section_heading": "Deduction in respect of life insurance premia, etc."
+    },
+    "80CCC": {
+      "cap": 150000,
+      "combined_group": "80CCE",
+      "section_heading": "Deduction for contribution to annuity plan of LIC"
+    },
+    "80CCD_1": {
+      "cap": 150000,
+      "combined_group": "80CCE",
+      "section_heading": "Employee's own NPS contribution (Tier-I)"
+    },
+    "80CCE": {
+      "cap": 150000,
+      "combined_group": null,
+      "note": "Combined ceiling for 80C + 80CCC + 80CCD(1). Individual caps irrelevant if combined exceeds 1.5L."
+    },
+    "80CCD_1B": {
+      "cap": 50000,
+      "combined_group": null,
+      "section_heading": "Additional NPS contribution over and above 80CCE ceiling"
+    },
+    "80CCD_2": {
+      "cap": null,
+      "combined_group": null,
+      "note": "Employer's NPS contribution: 10% of salary (private) or 14% (central govt). Computed, not flat cap.",
+      "section_heading": "Employer's contribution to NPS — deductible in both regimes"
+    },
+    "80D": {
+      "cap": 25000,
+      "senior_cap": 50000,
+      "parents_cap": 25000,
+      "parents_senior_cap": 50000,
+      "combined_max": 100000,
+      "section_heading": "Deduction for medical insurance premium",
+      "note": "Self+spouse+children: 25k (50k if any senior). Parents: additional 25k (50k if senior parent). Max total 1L."
+    },
+    "80DD": {
+      "cap": 75000,
+      "severe_cap": 125000,
+      "section_heading": "Deduction for maintenance of disabled dependent"
+    },
+    "80DDB": {
+      "cap": 40000,
+      "senior_cap": 100000,
+      "section_heading": "Deduction for medical treatment of specified diseases"
+    },
+    "80E": {
+      "cap": null,
+      "note": "Full interest on education loan; no monetary cap; max 8 years.",
+      "section_heading": "Deduction for interest on loan for higher education"
+    },
+    "80EE": {
+      "cap": 50000,
+      "section_heading": "Additional deduction on home loan interest (first-time buyers, loan <= 35L, property <= 50L)"
+    },
+    "80EEA": {
+      "cap": 150000,
+      "section_heading": "Additional deduction on home loan interest — affordable housing (stamp duty <= 45L)"
+    },
+    "80G": {
+      "cap": null,
+      "note": "50% or 100% of donation depending on fund. Some donations capped at 10% of adjusted gross income.",
+      "section_heading": "Deduction for donations to charitable institutions"
+    },
+    "80GG": {
+      "cap": 60000,
+      "note": "HRA for non-salaried or salaried without HRA; minimum of three conditions.",
+      "section_heading": "Deduction for rent paid (where HRA not received)"
+    },
+    "80TTA": {
+      "cap": 10000,
+      "section_heading": "Deduction on interest from savings accounts (non-senior citizens)"
+    },
+    "80TTB": {
+      "cap": 50000,
+      "note": "Only for senior citizens; supersedes 80TTA.",
+      "section_heading": "Deduction on interest from deposits for senior citizens"
+    },
+    "home_loan_interest_24b": {
+      "cap": 200000,
+      "let_out_cap": null,
+      "note": "Self-occupied: Rs 2L cap. Let-out: no cap (but overall house property loss set-off capped).",
+      "section_heading": "Deduction for interest on home loan (Section 24(b))"
+    },
+    "hra_exemption_10_13a": {
+      "cap": null,
+      "note": "Exempt = min(actual HRA, 50%/40% of salary, rent paid minus 10% salary). Computed, not flat.",
+      "section_heading": "HRA exemption u/s 10(13A) read with Rule 2A"
+    }
+  }
+}

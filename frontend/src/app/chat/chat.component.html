@@ -1,0 +1,81 @@
+<div class="chat-wrap">
+  <!-- Controls row -->
+  <div class="controls">
+    <label>
+      Regime
+      <select [(ngModel)]="regimeHint">
+        <option [ngValue]="null">Auto-detect</option>
+        <option value="old">Old regime</option>
+        <option value="new">New regime</option>
+      </select>
+    </label>
+    <label>
+      Assessment Year
+      <select [(ngModel)]="assessmentYear">
+        <option value="AY2024-25">AY2024-25</option>
+        <option value="AY2025-26">AY2025-26</option>
+      </select>
+    </label>
+  </div>
+
+  <!-- Message list -->
+  <div class="messages">
+    <ng-container *ngFor="let msg of messages">
+      <div class="msg" [class.user]="msg.role === 'user'" [class.assistant]="msg.role === 'assistant'">
+        <div class="bubble">
+          <pre class="answer-text">{{ msg.text }}</pre>
+
+          <!-- Sub-queries (if decomposition was used) -->
+          <div class="sub-queries" *ngIf="msg.subQueries && msg.subQueries.length > 1">
+            <span class="label">Decomposed into:</span>
+            <span class="sq" *ngFor="let sq of msg.subQueries">{{ sq }}</span>
+          </div>
+
+          <!-- Rule-engine badge -->
+          <span class="badge engine" *ngIf="msg.ruleEngineUsed">Rule engine used</span>
+
+          <!-- Citation chips -->
+          <div class="citations" *ngIf="msg.citations && msg.citations.length">
+            <span class="label">Sources:</span>
+            <button
+              class="chip"
+              *ngFor="let c of msg.citations"
+              (click)="toggleCitation(msg, c.section_number)"
+              [class.open]="msg.expandedCitation === c.section_number"
+            >
+              § {{ c.section_number }}
+            </button>
+
+            <!-- Expanded citation panel -->
+            <div class="citation-panel" *ngIf="msg.expandedCitation">
+              <ng-container *ngFor="let c of msg.citations">
+                <div *ngIf="msg.expandedCitation === c.section_number" class="citation-detail">
+                  <strong>{{ c.section_heading }}</strong> (Act {{ c.act_version }})<br />
+                  <em>{{ c.excerpt }}</em><br />
+                  <a [href]="c.source_url" target="_blank" rel="noopener">View source &rarr;</a>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <div class="msg assistant" *ngIf="loading">
+      <div class="bubble typing"><span></span><span></span><span></span></div>
+    </div>
+
+    <div #bottom></div>
+  </div>
+
+  <!-- Input row -->
+  <div class="input-row">
+    <textarea
+      [(ngModel)]="question"
+      (keydown)="onEnter($event)"
+      placeholder="Ask a tax question… (Enter to send, Shift+Enter for newline)"
+      rows="2"
+    ></textarea>
+    <button (click)="send()" [disabled]="loading || !question.trim()">Send</button>
+  </div>
+</div>
